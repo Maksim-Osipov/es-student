@@ -1,0 +1,88 @@
+источник: учебная модель, без платы и физических измерений
+модель: настоящий C-код; синтетические АЦП, DMA, таймеры, watchdog и USB
+задание: 3.2.6
+проект: 321-audio-recorder
+устройство: 2e8a:000a
+серийный номер: 0000000000000000
+порт: SIMULATED
+начало: условная эпоха воспроизводимого примера
+   0.000 -->
+   0.500 --> help
+   0.500 <-- help
+   0.500 <-- help             list of commands
+   0.500 <-- info             device passport
+   0.500 <-- uptime           time since reset
+   0.500 <-- led_enable       turn LED on
+   0.500 <-- led_disable      turn LED off
+   0.500 <-- led_blink        blink LED
+   0.500 <-- led_period       set period in ms
+   0.500 <-- button           button state and presses
+   0.500 <-- pi_start         start calculation [terms]
+   0.500 <-- pi               calculation result
+   0.500 <-- profiling        stopwatch results
+   0.500 <-- profiling_reset  reset stopwatches
+   0.500 <-- get_voltage      voltage on GP26, ADC input 0
+   0.500 <-- get_temp         chip temperature, degrees Celsius
+   0.500 <-- tm_start         start telemetry [period_ms], minimum 10 ms
+   0.500 <-- tm_stop          stop telemetry
+   0.500 <-- charge_on        charge RC circuit through GP22
+   0.500 <-- charge_off       discharge RC circuit through GP22
+   0.500 <-- timer_blink_start blink by timer <period_ms>
+   0.500 <-- timer_blink_stop stop timer indicator
+   0.500 <-- cap_start        capture <N> <period_us> by alarm
+   0.500 <-- cap_dump         show completed alarm capture
+   0.500 <-- dma_cap          capture <N> samples by DMA
+   0.500 <-- stream_start     start binary stream [8|16]
+   0.500 <-- stream_stop      stop binary stream
+   0.500 <-- generate_tone    test tone <Hz>, 0 stops
+   0.500 <-- mic_bias         microphone bias voltage
+   0.500 <-- mic_level        microphone RMS and peak [ms]
+   0.500 <-- wdt_enable       enable watchdog <timeout_ms>
+   0.500 <-- reset_reason     last reset and consecutive watchdog count
+   0.500 <-- hang             stop superloop tasks until reset
+   1.500 --> info
+   1.500 <-- info
+   1.500 <-- name: es-recorder
+   1.500 <-- version: 1.0.0
+   1.500 <-- project: 321-audio-recorder
+   1.500 <-- repo: https://github.com/Maksim-Osipov/es-student
+   1.500 <-- board: pico
+   1.500 <-- serial: 0000000000000000
+   1.500 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.500 <-- pico-sdk: 2.3.0
+   2.500 --> reset_reason
+   2.500 <-- reset_reason
+   2.500 <-- reset: other, restarts 0
+   3.000 --> wdt_enable 9000
+   3.000 <-- wdt_enable 9000
+   3.000 <-- error: timeout_ms must be 1..8388
+   3.500 --> wdt_enable 2000
+   3.500 <-- wdt_enable 2000
+   3.500 <-- wdt: enabled, timeout 2000 ms
+   4.000 --> uptime
+   4.000 <-- uptime
+   4.000 <-- uptime: 4000 ms
+   7.000 --> uptime
+   7.000 <-- uptime
+   7.000 <-- uptime: 7000 ms
+   7.500 --> hang
+   7.500 <-- hang
+   7.500 <-- hang: superloop stopped
+   8.500 --- ждём перезапуска платы
+  11.000 --- плата снова на связи
+  11.000 --> reset_reason
+  11.000 <-- reset_reason
+  11.000 <-- reset: watchdog, restarts 1
+  11.500 --> uptime
+  11.500 <-- uptime
+  11.500 <-- uptime: 2000 ms
+  12.000 --> info
+  12.000 <-- info
+  12.000 <-- name: es-recorder
+  12.000 <-- version: 1.0.0
+  12.000 <-- project: 321-audio-recorder
+  12.000 <-- repo: https://github.com/Maksim-Osipov/es-student
+  12.000 <-- board: pico
+  12.000 <-- serial: 0000000000000000
+  12.000 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+  12.000 <-- pico-sdk: 2.3.0

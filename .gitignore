@@ -6,3 +6,5 @@ configure.log
 compile.log
 311-adc/firmware/311_adc.uf2
 311-adc/firmware/SHA256SUMS
+321-audio-recorder/firmware/321_audio_recorder.uf2
+321-audio-recorder/firmware/SHA256SUMS

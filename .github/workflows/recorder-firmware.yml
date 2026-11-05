@@ -1,0 +1,36 @@
+name: Готовая прошивка и комплект 3.2
+on:
+  push:
+    paths:
+      - '321-audio-recorder/**'
+      - 'libs/**'
+      - 'tools/package-adc.py'
+      - '.github/workflows/recorder-firmware.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Инструменты курса
+        uses: ant-lab-ru/es-test/.github/actions/pico-toolchain@master
+      - name: Сборка рекордера для Raspberry Pi Pico
+        run: |
+          cmake -S 321-audio-recorder -B 321-audio-recorder/build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
+          cmake --build 321-audio-recorder/build --parallel
+      - name: Комплект для компьютера в вузе
+        run: python3 tools/package-adc.py --project 321-audio-recorder --output 321-audio-recorder/build/es-student-3.2-ready.zip
+      - name: Скачать прошивку и комплект
+        uses: actions/upload-artifact@v7
+        with:
+          name: es-student-3.2-ready
+          path: |
+            321-audio-recorder/build/321_audio_recorder.uf2
+            321-audio-recorder/build/es-student-3.2-ready.zip
+          if-no-files-found: error
+          retention-days: 90

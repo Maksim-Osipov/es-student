@@ -6,6 +6,7 @@ on:
       - '231-firmware-template/**'
       - '239-two-buttons/**'
       - '311-adc/**'
+      - '321-audio-recorder/**'
       - 'tests/**'
       - '.github/workflows/host-tests.yml'
   workflow_dispatch:

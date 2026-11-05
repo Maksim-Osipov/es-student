@@ -1,0 +1,5 @@
+{
+  "source": "simulation",
+  "description": "Учебная модель; WAV синтезирован, голос не записывался",
+  "method": "production C platform/stream-task + model ADC/PWM/DMA + production Python Receiver/WAV writer"
+}

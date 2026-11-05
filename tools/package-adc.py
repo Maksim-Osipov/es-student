@@ -11,10 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--project", choices=("311-adc", "321-audio-recorder"), default="311-adc")
     args = parser.parse_args()
-    firmware = ROOT / "311-adc/build/311_adc.uf2"
+    project = args.project
+    binary = "311_adc.uf2" if project == "311-adc" else "321_audio_recorder.uf2"
+    firmware = ROOT / project / "build" / binary
     if not firmware.is_file():
-        parser.error("Build 311-adc first: missing " + str(firmware))
+        parser.error("Build " + project + " first: missing " + str(firmware))
     paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode("utf-8").split("\0")
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -22,13 +25,13 @@ def main():
         for name in paths:
             if name and (ROOT / name).is_file():
                 archive.write(ROOT / name, name)
-        archive.write(firmware, "311-adc/firmware/311_adc.uf2")
+        archive.write(firmware, project + "/firmware/" + binary)
         digest = hashlib.sha256(firmware.read_bytes()).hexdigest()
-        archive.writestr("311-adc/firmware/SHA256SUMS", digest + "  311_adc.uf2\n")
+        archive.writestr(project + "/firmware/SHA256SUMS", digest + "  " + binary + "\n")
         archive.writestr("PACKAGE.txt", "Source revision: " + revision + "\n"
-                         "Ready firmware: 311-adc/firmware/311_adc.uf2\n"
-                         "Instructions: 311-adc/README.md\n"
-                         "Included initial ADC/RC datasets are SIMULATION, not board measurements.\n")
+                         "Ready firmware: " + project + "/firmware/" + binary + "\n"
+                         "Instructions: " + project + "/README.md\n"
+                         "Included initial datasets and WAV files are SIMULATION, not board measurements or voice recordings.\n")
     print(args.output.resolve())
 
 
