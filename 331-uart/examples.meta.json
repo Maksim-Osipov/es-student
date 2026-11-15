@@ -1,0 +1,9 @@
+{
+  "source": "simulation",
+  "description": "Учебные примеры без платы; физические измерения не проводились",
+  "capacitance_uf": 4.7,
+  "series_resistor_ohm": 1000,
+  "pullup_ohm": 60000,
+  "uart_model": "bit-centre sampling, start latency 1/16 bit, fractional baud divisor, FIFO32",
+  "limitations": "Не моделирует тройную выборку PL011, электрический шум и задержки USB реальной платы"
+}

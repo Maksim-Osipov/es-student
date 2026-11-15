@@ -1,0 +1,20 @@
+{
+  "description": "Источник текущих логов; исходные примеры созданы без платы",
+  "tasks": {
+    "1": {
+      "source": "simulation"
+    },
+    "2": {
+      "source": "simulation"
+    },
+    "3": {
+      "source": "simulation"
+    },
+    "4": {
+      "source": "simulation"
+    },
+    "5": {
+      "source": "simulation"
+    }
+  }
+}

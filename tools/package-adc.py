@@ -6,15 +6,17 @@ import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+BINARIES = {"311-adc": "311_adc.uf2", "321-audio-recorder": "321_audio_recorder.uf2",
+            "331-uart": "331_uart.uf2"}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--project", choices=("311-adc", "321-audio-recorder"), default="311-adc")
+    parser.add_argument("--project", choices=tuple(BINARIES), default="311-adc")
     args = parser.parse_args()
     project = args.project
-    binary = "311_adc.uf2" if project == "311-adc" else "321_audio_recorder.uf2"
+    binary = BINARIES[project]
     firmware = ROOT / project / "build" / binary
     if not firmware.is_file():
         parser.error("Build " + project + " first: missing " + str(firmware))
@@ -31,7 +33,8 @@ def main():
         archive.writestr("PACKAGE.txt", "Source revision: " + revision + "\n"
                          "Ready firmware: " + project + "/firmware/" + binary + "\n"
                          "Instructions: " + project + "/README.md\n"
-                         "Included initial datasets and WAV files are SIMULATION, not board measurements or voice recordings.\n")
+                         "Initial example logs, datasets, plots and WAV files are SIMULATION; see source metadata.\n"
+                         "Run the project's capture_all.py with a real board to replace the examples.\n")
     print(args.output.resolve())
 
 

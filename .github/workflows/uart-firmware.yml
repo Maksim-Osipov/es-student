@@ -1,0 +1,36 @@
+name: Готовая прошивка и комплект 3.3
+on:
+  push:
+    paths:
+      - '331-uart/**'
+      - 'libs/**'
+      - 'tools/package-adc.py'
+      - '.github/workflows/uart-firmware.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Инструменты курса
+        uses: ant-lab-ru/es-test/.github/actions/pico-toolchain@master
+      - name: Сборка UART для Raspberry Pi Pico
+        run: |
+          cmake -S 331-uart -B 331-uart/build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
+          cmake --build 331-uart/build --parallel
+      - name: Комплект для компьютера в вузе
+        run: python3 tools/package-adc.py --project 331-uart --output 331-uart/build/es-student-3.3-ready.zip
+      - name: Скачать прошивку и комплект
+        uses: actions/upload-artifact@v7
+        with:
+          name: es-student-3.3-ready
+          path: |
+            331-uart/build/331_uart.uf2
+            331-uart/build/es-student-3.3-ready.zip
+          if-no-files-found: error
+          retention-days: 90

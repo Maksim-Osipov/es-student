@@ -8,3 +8,5 @@ compile.log
 311-adc/firmware/SHA256SUMS
 321-audio-recorder/firmware/321_audio_recorder.uf2
 321-audio-recorder/firmware/SHA256SUMS
+331-uart/firmware/331_uart.uf2
+331-uart/firmware/SHA256SUMS
