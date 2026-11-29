@@ -1,0 +1,38 @@
+name: Готовая прошивка и комплект 4.1
+on:
+  push:
+    paths:
+      - '411-i2c-spi/**'
+      - 'libs/**'
+      - 'tools/package-adc.py'
+      - '.github/workflows/bus-firmware.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Инструменты курса
+        uses: ant-lab-ru/es-test/.github/actions/pico-toolchain@master
+      - name: Сборка финальной прошивки и демонстрации 4.1.3
+        run: |
+          cmake -S 411-i2c-spi -B 411-i2c-spi/build/normal -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
+          cmake --build 411-i2c-spi/build/normal --parallel
+          cmake -S 411-i2c-spi -B 411-i2c-spi/build/blink -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DLESSON_413_BLINK=ON
+          cmake --build 411-i2c-spi/build/blink --parallel
+      - name: Комплект для компьютера в вузе
+        run: python3 tools/package-adc.py --project 411-i2c-spi --output 411-i2c-spi/build/es-student-4.1-ready.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: es-student-4.1-ready
+          path: |
+            411-i2c-spi/build/normal/411_i2c_spi.uf2
+            411-i2c-spi/build/blink/411_core1_blink.uf2
+            411-i2c-spi/build/es-student-4.1-ready.zip
+          if-no-files-found: error
+          retention-days: 90

@@ -10,3 +10,5 @@ compile.log
 321-audio-recorder/firmware/SHA256SUMS
 331-uart/firmware/331_uart.uf2
 331-uart/firmware/SHA256SUMS
+411-i2c-spi/firmware/*.uf2
+411-i2c-spi/firmware/SHA256SUMS

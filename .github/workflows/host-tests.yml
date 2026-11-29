@@ -8,7 +8,9 @@ on:
       - '311-adc/**'
       - '321-audio-recorder/**'
       - '331-uart/**'
+      - '411-i2c-spi/**'
       - 'tests/**'
+      - 'tools/generate-bus-examples.py'
       - '.github/workflows/host-tests.yml'
   workflow_dispatch:
 permissions:

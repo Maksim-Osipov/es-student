@@ -2,6 +2,10 @@
 
 Практические задания курса «Встраиваемые системы», Raspberry Pi Pico / RP2040.
 
+Для занятия 4.1 подготовлены проект [411-i2c-spi и схемы подключения](411-i2c-spi/README.md),
+[комплект с двумя прошивками](https://github.com/Maksim-Osipov/es-student/actions/workflows/bus-firmware.yml)
+и общий запуск проверок на плате. Начальные логи помечены как учебные примеры.
+
 **Занятие 3.3 готово к работе в вузе:** [подключение, UART и запуск измерений](331-uart/README.md).
 Реализованы 3.3.1–3.3.5. Готовая прошивка доступна в
 [комплекте сборки 3.3](https://github.com/Maksim-Osipov/es-student/actions/workflows/uart-firmware.yml).
@@ -33,6 +37,7 @@
 | 3.1.1–3.1.5 | `311-adc` | АЦП GP26, температура, телеметрия, CSV/графики и управление RC-цепью с оценкой τ |
 | 3.2.1–3.2.7д | `321-audio-recorder` | Таймер, PWM GP20, DMA, двойная буферизация, USB-поток 44,1 кГц, WAV 8/16 бит и watchdog |
 | 3.3.1–3.3.5 | `331-uart` | RC-фронты, открытый сток, петля и обмен двух UART, ошибки скорости/чётности, RX IRQ и осциллограммы АЦП |
+| 4.1.1–4.1.5 | `411-i2c-spi` | Ведущие I²C и SPI, BME280, ведомое на втором ядре и общая карта регистров |
 
 Светодиод подключён к GP25, кнопки замыкают свои выводы на GND. Вторая кнопка нужна только проекту `239-two-buttons`.
 Для 2.3.9д используется та же схема двух кнопок; [проверка на плате](239-two-buttons/README.md).
@@ -159,3 +164,9 @@ python tools/generate-example-logs.py --runtime tests/host/build/example_runtime
 [![check-3-3-3](https://github.com/Maksim-Osipov/es-student/actions/workflows/check-3-3-3.yml/badge.svg)](https://github.com/Maksim-Osipov/es-student/actions/workflows/check-3-3-3.yml)
 [![check-3-3-4](https://github.com/Maksim-Osipov/es-student/actions/workflows/check-3-3-4.yml/badge.svg)](https://github.com/Maksim-Osipov/es-student/actions/workflows/check-3-3-4.yml)
 [![check-3-3-5](https://github.com/Maksim-Osipov/es-student/actions/workflows/check-3-3-5.yml/badge.svg)](https://github.com/Maksim-Osipov/es-student/actions/workflows/check-3-3-5.yml)
+
+[![check-4-1-1](https://github.com/Maksim-Osipov/es-student/actions/workflows/check-4-1-1.yml/badge.svg)](https://github.com/Maksim-Osipov/es-student/actions/workflows/check-4-1-1.yml)
+[![check-4-1-2](https://github.com/Maksim-Osipov/es-student/actions/workflows/check-4-1-2.yml/badge.svg)](https://github.com/Maksim-Osipov/es-student/actions/workflows/check-4-1-2.yml)
+[![check-4-1-3](https://github.com/Maksim-Osipov/es-student/actions/workflows/check-4-1-3.yml/badge.svg)](https://github.com/Maksim-Osipov/es-student/actions/workflows/check-4-1-3.yml)
+[![check-4-1-4](https://github.com/Maksim-Osipov/es-student/actions/workflows/check-4-1-4.yml/badge.svg)](https://github.com/Maksim-Osipov/es-student/actions/workflows/check-4-1-4.yml)
+[![check-4-1-5](https://github.com/Maksim-Osipov/es-student/actions/workflows/check-4-1-5.yml/badge.svg)](https://github.com/Maksim-Osipov/es-student/actions/workflows/check-4-1-5.yml)

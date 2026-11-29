@@ -85,3 +85,4 @@ add_test(NAME adc_api_and_capture COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/test_adc_capture.py $<TARGET_FILE:adc_runtime>)
 add_subdirectory(../recorder ${CMAKE_BINARY_DIR}/recorder)
 add_subdirectory(../uart ${CMAKE_BINARY_DIR}/uart)
+add_subdirectory(../buses ${CMAKE_BINARY_DIR}/buses)
